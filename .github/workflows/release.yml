@@ -32,4 +32,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
-        run: gh release create "$TAG" dist/* --title "tls-lens $TAG" --notes "prebuilt binaries for linux, macos and windows. or install with: go install github.com/byx051/tls-lens@latest" --target "$GITHUB_SHA"
+        run: |
+          gh release create "$TAG" dist/* --title "tls-lens $TAG" --notes "prebuilt binaries for linux, macos and windows. or install with: go install github.com/byx051/tls-lens@latest" --target "$GITHUB_SHA"
